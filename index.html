@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My GitHub Site</title>
+  <title>Idea Dump</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,119 +13,96 @@
       --card: #1e293b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 4rem 1.5rem;
     }
 
-    header {
-      margin-bottom: 3rem;
-    }
+    header { margin-bottom: 2.5rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted); }
 
-    h1 {
-      font-size: 2.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-
-    section {
-      margin-bottom: 2.5rem;
-    }
-
-    h2 {
-      font-size: 1.25rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--card);
-      padding-bottom: 0.4rem;
-    }
-
-    .card {
+    .post-item {
       background: var(--card);
       padding: 1.25rem;
       border-radius: 8px;
       margin-bottom: 1rem;
+      cursor: pointer;
+      transition: transform 0.1s ease;
     }
 
-    .card h3 {
-      margin-bottom: 0.35rem;
-    }
+    .post-item:hover { transform: translateY(-2px); }
+    .post-item h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 0.25rem; }
+    .date { color: var(--muted); font-size: 0.85rem; }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    a {
+    #single-post { display: none; }
+    .back-btn {
+      background: none;
+      border: none;
       color: var(--accent);
-      text-decoration: none;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      display: inline-block;
     }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      margin-top: 4rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .back-btn:hover { text-decoration: underline; }
+    .post-content { margin-top: 1.5rem; white-space: pre-wrap; font-size: 1.05rem; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Your Name</h1>
-    <p class="subtitle">Developer, builder, and problem solver.</p>
+    <h1>Idea Dump</h1>
+    <p class="subtitle">Random thoughts, notes, and concepts.</p>
   </header>
 
-  <main>
-    <section>
-      <h2>About</h2>
-      <p>
-        Welcome to my corner of the internet. I enjoy building software, exploring new technologies, and working on interesting problems.
-      </p>
-    </section>
+  <!-- List of all posts -->
+  <main id="post-list"></main>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="card">
-        <h3><a href="https://github.com" target="_blank">Project One</a></h3>
-        <p>A brief description of what this project does and the tools used to build it.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://github.com" target="_blank">Project Two</a></h3>
-        <p>Another cool project or experiment worth highlighting.</p>
-      </div>
-    </section>
+  <!-- Full post view (hidden until clicked) -->
+  <article id="single-post">
+    <button class="back-btn" onclick="showList()">&larr; Back to all ideas</button>
+    <h2 id="view-title" style="font-size: 1.75rem; margin-bottom: 0.25rem;"></h2>
+    <p id="view-date" class="date"></p>
+    <div id="view-body" class="post-content"></div>
+  </article>
 
-    <section>
-      <h2>Links</h2>
-      <p>
-        <a href="https://github.com" target="_blank">GitHub</a> &bull; 
-        <a href="mailto:you@example.com">Email</a>
-      </p>
-    </section>
-  </main>
+  <script src="posts.js"></script>
+  <script>
+    const listView = document.getElementById("post-list");
+    const singleView = document.getElementById("single-post");
 
-  <footer>
-    <p>&copy; 2026 Your Name</p>
-  </footer>
+    // Build the clickable list on page load
+    posts.forEach((post, index) => {
+      const card = document.createElement("div");
+      card.className = "post-item";
+      card.innerHTML = `<h2>${post.title}</h2><p class="date">${post.date}</p>`;
+      card.onclick = () => openPost(index);
+      listView.appendChild(card);
+    });
+
+    function openPost(index) {
+      const post = posts[index];
+      document.getElementById("view-title").textContent = post.title;
+      document.getElementById("view-date").textContent = post.date;
+      document.getElementById("view-body").textContent = post.body;
+      listView.style.display = "none";
+      singleView.style.display = "block";
+    }
+
+    function showList() {
+      singleView.style.display = "none";
+      listView.style.display = "block";
+    }
+  </script>
 
 </body>
 </html>
+
